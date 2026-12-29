@@ -1,0 +1,35 @@
+# Model
+model: yolov8m-pose.pt   # pose model — uses ankle keypoints for crossing
+tracker: botsort.yaml
+confidence: 0.50
+iou: 0.45
+device: cpu              # GPU index, or 'cpu'
+
+# Input — phones are never hardcoded, pulled from /status API
+source: ....
+n9_server: ....  # overridden by .env
+n9_mjpeg_port: ....            # overridden by .env
+watch_channel: 1
+discovery_interval: 10           # seconds between /status polls
+
+width: 1280
+height: 720
+
+# Entry/exit line
+# Fraction of frame height. Set to where the doorway is in your camera feed.
+line_y: 0.50
+# +1 = bottom-to-top crossing is ENTRY. Flip to -1 if reversed.
+entry_direction: 1
+
+# Crossing gate — ignore tracks younger than this many frames (kills flash detections)
+min_track_age: 8
+
+# ReID
+reid_gallery: reid_gallery/
+reid_threshold: 0.72
+min_crops_to_register: 5
+embedding_update_interval: 30
+
+# Output
+attendance_dir: attendance_logs
+display: true

@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+config.local.yaml
+attendance_logs/
+reid_gallery/
+*.csv
+*.pkl
+*.pt
+*.pth
+venv/
+__pycache__/
+data/
+runs/
+.vscode/
+.claude/
